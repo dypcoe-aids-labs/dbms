@@ -1,93 +1,125 @@
-# How to Run the DBMS Practicals
+# How to Run the DBMS Practicals – Step by Step
 
-Quick guide for the lab: what to open, what to paste, what to do if something fails.
+Follow the steps exactly. No coding knowledge needed – you only **copy, paste and click**.
 
 ---
 
-## 1. What you need
+## 0. Get the code (do this first)
 
-| Software | For | Check |
+**From GitHub**
+1. Open Chrome → go to **https://github.com/dypcoe-aids-labs/dbms**
+2. Click the **`codes`** folder.
+3. Click the file you need (e.g. `pr2_ddl_dml_bank.sql`).
+4. On the right side above the code, click the **Copy raw file** icon (two overlapping squares). The whole file is now copied.
+
+**From the pendrive**
+1. Open the `dbms` folder → `codes` folder.
+2. Right-click the file → **Open with** → **Notepad**.
+3. Press **Ctrl + A** (select all), then **Ctrl + C** (copy).
+
+| PR | File to copy | Where to paste |
 |---|---|---|
-| MySQL (Workbench or Command Line Client) | PR1–PR7, PR9 | `mysql --version` |
-| MongoDB shell (mongosh or mongo) | PR8 | `mongosh --version` |
-| Python | PR9 | `python --version` |
-
-Copy the `dbms` folder from the pendrive (or download it from GitHub) to the Desktop.
+| 1 | `pr1_er_model_fyn_tracker.sql` | MySQL |
+| 2 | `pr2_ddl_dml_bank.sql` | MySQL |
+| 3 | `pr3_joins_subquery_view.sql` | MySQL |
+| 4 | `pr4_plsql_control_exception.sql` | MySQL |
+| 5 | `pr5_stored_procedure_function.sql` | MySQL |
+| 6 | `pr6_cursors.sql` | MySQL |
+| 7 | `pr7_trigger_library_audit.sql` | MySQL |
+| 8 | `pr8_mongodb_crud.js` | MongoDB |
+| 9 | `pr9_db_connectivity.py` | Python (cmd) |
 
 ---
 
-## 2. MySQL practicals (PR1–PR7)
+## 1. MySQL practicals (PR1–PR7) – using MySQL Workbench
 
-### Option A – MySQL Workbench (easiest)
-1. Open MySQL Workbench and click the saved connection on the home screen.
-2. File → Open SQL Script → choose the file, **or** open a new query tab and paste the **whole file**.
-3. Press **⚡ (Execute All)**.
-4. All outputs appear as tabs at the bottom.
+1. Press the **Windows key**, type **`workbench`**, click **MySQL Workbench**.
+2. On the home screen, under **MySQL Connections**, click the grey box (usually **Local instance MySQL80**).
+3. If it asks for a password, type it and click **OK** (password problems → section 6).
+4. A blank white area opens called **Query 1**. Click inside it.
+   - If it's not there: top menu **File → New Query Tab** (or press **Ctrl + T**).
+5. Press **Ctrl + V** to paste the **whole file**.
+6. Run everything: click the **first lightning bolt ⚡ icon** in the small toolbar just above the code, **or** press **Ctrl + Shift + Enter**.
+   - The ⚡ with a cursor/I-beam runs only one line – don't use that one.
+7. Results appear at the bottom in the **Result Grid**. When there are many outputs, they come as tabs **Result 1, Result 2, Result 3…** – click each tab to see each query's output.
+8. The **Output** panel at the very bottom shows a ✅ green tick for every successful line and a ❌ red cross if a line failed.
+9. For the next practical: press **Ctrl + A** in the query area, press **Delete**, paste the next file, run again.
 
-### Option B – MySQL Command Line Client
-1. Open it and enter the password.
-2. Paste the **whole file** (right-click to paste) and press Enter.
-   Or run the file directly:
-   ```sql
-   SOURCE C:/Users/<your-name>/Desktop/dbms/codes/pr2_ddl_dml_bank.sql;
+> Why paste the whole file: each file creates its own database first, so it runs cleanly even if you run it again.
+> In PR4–PR7 make sure the `DELIMITER //` and `DELIMITER ;` lines are included – copying the whole file does this automatically.
+
+---
+
+## 2. MySQL practicals – using the black MySQL Command Line Client (if Workbench is not there)
+
+1. Press the **Windows key**, type **`mysql`**, click **MySQL 8.0 Command Line Client**.
+2. A black window asks `Enter password:` → type the password and press **Enter** (nothing shows while typing – that's normal).
+3. You see `mysql>` → **right-click** inside the window to paste the whole file (Ctrl + V may not work here).
+4. Press **Enter**. All outputs print one after another. Scroll up to see them.
+5. Type `exit` and press Enter when done.
+
+---
+
+## 3. What to show the examiner
+
+| PR | What to show / type after running |
+|---|---|
+| 1 | `SHOW TABLES;` and `DESC project;` (keys and foreign keys) |
+| 2 | Output of Q1–Q17 in order |
+| 3 | Left vs right join outputs (NULL rows show the difference) |
+| 4 | `CALL withdraw(101, 50000);` → shows the exception message |
+| 5 | `SELECT * FROM result;` |
+| 6 | `SELECT * FROM emp;` and `SELECT * FROM increment_salary;` |
+| 7 | `UPDATE library SET copies = 7 WHERE book_id = 3;` then `SELECT * FROM library_audit;` |
+
+To run just one line in Workbench: type it on a new line, keep the cursor on it, press **Ctrl + Enter**.
+
+---
+
+## 4. MongoDB practical (PR8)
+
+### Option A – MongoDB Compass (app with buttons)
+1. Press the **Windows key**, type **`compass`**, open **MongoDB Compass**.
+2. Click the green **Connect** button (the address `mongodb://localhost:27017` is already filled).
+3. Open the shell: click **`>_`** next to the connection name in the left sidebar, or **`>_ Open MongoDB shell`** at the top right (older versions: click **`>_MONGOSH`** at the bottom of the window).
+4. Go to step 1 of "Pasting the queries" below.
+
+### Option B – Command prompt
+1. Press the **Windows key**, type **`cmd`**, press **Enter**.
+2. Type `mongosh` and press **Enter** (old labs: type `mongo`).
+3. When you see `test>` it's ready.
+
+### Pasting the queries
+1. Open `pr8_mongodb_crud.js` in Notepad.
+2. Copy **one query at a time** (skip lines starting with `//`), paste it, press **Enter**.
+   - In cmd: paste with **right-click** or **Ctrl + Shift + V**.
+   - In Compass: Ctrl + V works.
+3. First query: `use DYPCOE` → reply `switched to db DYPCOE`.
+4. Long queries like `insertMany([ ... ])` can be pasted in one go – it runs after the closing `])`.
+5. **Q11 & Q12 (`save()`)**: if you see `save is not a function`, copy the line after `// mongosh:` (without `//`) and run that instead.
+6. To check any change, run `db.Teachers.find()`.
+
+---
+
+## 5. Python connectivity (PR9)
+
+This is **not** pasted into MySQL – it runs in cmd.
+
+1. Copy the `dbms` folder to the **Desktop**.
+2. Open the file in Notepad, find `password="root"` (line 11), change `root` to the lab's MySQL password, press **Ctrl + S**.
+3. Press the **Windows key**, type **`cmd`**, press **Enter**.
+4. Type these one by one, pressing Enter after each:
    ```
-   (Use `/` not `\` in the path.)
-
-### Rules while pasting
-- Paste the **full file**, top to bottom. Do not skip lines.
-- In PR4–PR7, the `DELIMITER //` and `DELIMITER ;` lines **must** be copied.
-  Why: a procedure has `;` inside it, so the delimiter is changed for a while, otherwise MySQL stops at the first `;`.
-- Each file starts with `DROP DATABASE … CREATE DATABASE`, so you can re-run it any number of times without "already exists" errors.
-
-### What to show in each practical
-
-| PR | File | What to show |
-|---|---|---|
-| 1 | `pr1_er_model_fyn_tracker.sql` | `SHOW TABLES;` and `DESC project;` (keys and foreign keys) |
-| 2 | `pr2_ddl_dml_bank.sql` | Output of Q1–Q17 in order |
-| 3 | `pr3_joins_subquery_view.sql` | Left vs right join outputs (NULL rows show the difference) |
-| 4 | `pr4_plsql_control_exception.sql` | Messages from `CALL`, e.g. `CALL withdraw(101, 50000);` shows the exception |
-| 5 | `pr5_stored_procedure_function.sql` | `SELECT * FROM result;` |
-| 6 | `pr6_cursors.sql` | Tables before/after, e.g. `emp` and `increment_salary` |
-| 7 | `pr7_trigger_library_audit.sql` | Run an UPDATE/DELETE, then `SELECT * FROM library_audit;` |
-
-To test other inputs in PR4–PR6, just change the values in the `CALL` line, e.g. `CALL check_attendance(2);`
-
----
-
-## 3. MongoDB practical (PR8)
-
-1. Open cmd and type `mongosh` (or `mongo` for the old shell), then press Enter. Usually no password is needed.
-2. Open `pr8_mongodb_crud.js` and paste **one query at a time**, pressing Enter after each one, so every output shows separately.
-   - Paste in cmd with **right-click** or **Ctrl+Shift+V**.
-   - A long multi-line query like `insertMany([...])` can be pasted in one go; the shell waits for the closing `])`.
-   - Skip the `//` comment lines.
-3. Start with `use DYPCOE` → it replies `switched to db DYPCOE`.
-4. **Q11 & Q12 (`save()`)**: `save()` works only in the old `mongo` shell. In `mongosh`, if you get `save is not a function`, paste the line written after `// mongosh:` instead (without the `//`).
-5. To check any change, run `db.Teachers.find()` again.
-
----
-
-## 4. Python connectivity (PR9)
-
-Do **not** paste this into MySQL – it is a Python program.
-
-1. Install the connector (once):
-   ```bash
    pip install mysql-connector-python
-   ```
-2. Open `pr9_db_connectivity.py` and change `password="root"` to the lab's MySQL password.
-3. Run:
-   ```bash
-   cd Desktop/dbms/codes
+   cd Desktop\dbms\codes
    python pr9_db_connectivity.py
    ```
-4. Demo order: **1 Add → 2 Display → 3 Edit → 2 Display → 4 Delete → 2 Display → 5 Exit**.
-   Showing Display after each step proves the change happened in the database.
+5. A menu appears. Type the number and press Enter. Demo order:
+   **1** (Add) → **2** (Display) → **3** (Edit) → **2** → **4** (Delete) → **2** → **5** (Exit).
 
 ---
 
-## 5. If the MySQL password doesn't work
+## 6. If the MySQL password doesn't work
 
 Try in order:
 1. Press **Enter with no password** (many lab PCs have a blank password).
@@ -99,11 +131,11 @@ Try in order:
 
 ---
 
-## 6. Common errors
+## 7. Common errors
 
 | Error | Fix |
 |---|---|
-| `Access denied for user 'root'` | Wrong password – see section 5 |
+| `Access denied for user 'root'` | Wrong password – see section 6 |
 | `Failed to open file` (SOURCE) | Wrong path – use the full path with `/` |
 | `You have an error … near 'END'` | `DELIMITER` lines were not copied – paste the whole file again |
 | `Can't connect to MySQL server` | MySQL service is off – start it from Services → MySQL80 |
@@ -112,7 +144,7 @@ Try in order:
 
 ---
 
-## 7. Expected output (screenshots)
+## 8. Expected output (screenshots)
 
 Real outputs of each file, so you can match what you see in the lab. Dates and some values may differ slightly.
 
